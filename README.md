@@ -1,5 +1,15 @@
-## OpenCV: Open Source Computer Vision Library
+mkdir install
+mkdir build
+cd build 
+cmake -D CMAKE_INSTALL_PREFIX=../install/ -D CMAKE_BUILD_TYPE=RELEASE -D OPENCV_GENERATE_PKGCONFIG=On ..
+make -j4
+make install
+sudo cp ./unix-install/opencv4.pc /usr/lib/pkgconfig/
+sudo vim /etc/ld.so.conf.d/opencv.conf  // # 加上自己的opencv库路径目录install/lib
+sudo ldconfig
+pkg-config --cflags --libs opencv4  // 测试安装是否成功
 
+## OpenCV: Open Source Computer Vision Library
 
 ### Resources
 
